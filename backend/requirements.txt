@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+langgraph
+langchain
+langchain-google-genai
+langchain-mcp-adapters
+python-dotenv
+pydantic-settings
+langgraph-checkpoint-sqlite
+sqlalchemy
+grandalf
