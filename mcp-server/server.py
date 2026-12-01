@@ -11,6 +11,7 @@ sys.path.insert(0, str(BACKEND_DIR))
 from mcp.server.fastmcp import FastMCP
 
 from app.database.connection import SessionLocal
+from app.services.habits import save_habit_record as save_habit_record_shared
 from app.database.models import (
     HabitRecord,
     UserPreference,
@@ -89,58 +90,12 @@ def save_habit_record(
     Guarda un nuevo registro de hábito en la base de datos.
     """
 
-    expected_units = {
-        "sleep": "hours",
-        "physical_activity": "minutes",
-        "hydration": "ml",
-        "wellbeing": "score"
-    }
-
-    if value <= 0:
-        raise ValueError("El valor debe ser mayor que cero.")
-
-    if unit != expected_units[habit_type]:
-        raise ValueError(
-            f"La unidad para {habit_type} debe ser "
-            f"{expected_units[habit_type]}."
-        )
-
-    if habit_type == "wellbeing" and value > 5:
-        raise ValueError("La puntuación de bienestar debe estar entre 1 y 5.")
-
-    db = SessionLocal()
-
-    try:
-        record = HabitRecord(
-            habit_type=habit_type,
-            value=value,
-            unit=unit,
-            notes=notes
-        )
-
-        db.add(record)
-        db.commit()
-        db.refresh(record)
-
-        return {
-            "success": True,
-            "message": "Registro guardado correctamente.",
-            "record": {
-                "id": record.id,
-                "habit_type": record.habit_type,
-                "value": record.value,
-                "unit": record.unit,
-                "recorded_at": record.recorded_at.isoformat()
-            }
-        }
-
-    except Exception:
-        db.rollback()
-        raise
-
-    finally:
-        db.close()
-
+    return save_habit_record_shared(
+        habit_type=habit_type,
+        value=value,
+        unit=unit,
+        notes=notes
+    )
 
 # --------------------------------------------------
 # TOOL 3: Consultar preferencias del usuario

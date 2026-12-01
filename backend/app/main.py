@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 
-from app.api.routes import health, ai, database
+from app.api.routes import health, ai, database, habits
 from app.database.init_db import init_db
 from app.graph.graph import build_welllife_graph
 
@@ -63,6 +63,7 @@ app.add_middleware(
 app.include_router(health.router)
 app.include_router(ai.router)
 app.include_router(database.router)
+app.include_router(habits.router)
 
 
 @app.get("/")
