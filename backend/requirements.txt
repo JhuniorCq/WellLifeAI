@@ -9,3 +9,6 @@ pydantic-settings
 langgraph-checkpoint-sqlite
 sqlalchemy
 grandalf
+pytest
+pytest-asyncio
+httpx
